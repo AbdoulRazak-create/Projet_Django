@@ -1,0 +1,8 @@
+<h1>
+    Etes-vous sur de vouloir supprimer ?
+</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    <button type="submit" value="supprimer">Supprimer</button><br><br>
+    <a href="{% url 'liste' %}">Voir la liste des article</a>
+</form>

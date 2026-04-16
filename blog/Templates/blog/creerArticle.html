@@ -1,0 +1,10 @@
+<h2>Creer un nouveau article</h2>
+
+<form action="" method="post">
+    {% csrf_token %}
+
+    {{form.as_p}}
+
+    <button type="submit">Enregistrer</button>
+
+</form>

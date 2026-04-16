@@ -1,0 +1,25 @@
+{% load blog_extras %}
+{% for article in articles %}
+<h1>
+    Nom d'article: {{article.Nom}}
+</h1>
+
+<h1>
+    Auteur d'article: {{article.Auteur}}
+</h1>
+
+<h1>
+    Date d'apparution d'article: {{article.Date}}
+</h1>
+
+{%endfor%}
+<br>
+
+<h2> Pour ajouter cliquez <a href="{% url 'creerArticle' %}">ici</a></h2>
+
+<h1>Un jour mon enseignant m'a dit: {{"Tu iras loin dans la vie"|citation}} </h1>
+
+<h1>
+    "Voila un bon long texte qui sera certainement reduit par les methodes appliquees dont on a trouvees a partir de l'usage des filtres"|smartTruncat:40
+</h1>
+

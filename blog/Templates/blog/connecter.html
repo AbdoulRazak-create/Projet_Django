@@ -1,0 +1,28 @@
+<h1>
+    Se connecter
+</h1>
+{% if error %}
+
+<p>
+    <strong>
+        Utilisateur inexistant ou mauvais mot de passe
+    </strong>
+</p>
+
+{% endif %}
+
+{% if user.is_authenticated %}
+<h2>
+    Vous etes connectes {{user.username}}
+</h2>
+<h3>
+    <a href="{% url 'deconnexion' %}">Vous deconnecter</a>
+</h3>
+{% else %}
+
+<form action="{% url 'connexion' %}" method="post">
+    {% csrf_token %}
+    {{form.as_p}}
+    <input type="submit" name="" id="">
+</form>
+{% endif %}

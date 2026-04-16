@@ -1,0 +1,39 @@
+{% load blog_extras %}
+<h1>
+    Ajourd'hui nous sommes le {{ date_actuelle }} et il fait beau a Niamey
+</h1>
+<h1>
+    La valeur aleatoire entre 1 et 20 est {% random 1 20 %}
+</h1>
+<h1 style="color: green;font-size: 40px;">
+    La liste des differents articles:
+</h1>
+{% for article in articles %}
+<br>
+<h1>
+   {{ article.pk }}.
+</h1>
+<h1>
+    Nom d'article: {{ article.nom }}
+</h1>
+
+<h1>
+    Auteur d'article: {{ article.auteur }}
+</h1>
+
+<h1>
+    Date d'apparution d'article: {{ article.date }}
+</h1>
+<a href="{% url 'supprimerArticle' article.pk %}"><h3 style="color: red;">Supprimer l'article {{article.pk}}</h3></a>
+{%endfor%}
+<br>
+<h2> Pour ajouter cliquez <a href="{% url 'creerArticle' %}">ici</a></h2>
+
+<br><br>
+<h1>Un jour mon enseignant m'a dit: {{"Tu iras loin dans la vie"|citation}} </h1>
+<br><br>
+<h1>
+    {{"Voila un bon long texte qui sera certainement reduit par les methodes appliquees dont on a trouvees a partir de l'usage des filtres"|smartTruncat:40}}
+</h1>
+
+   
